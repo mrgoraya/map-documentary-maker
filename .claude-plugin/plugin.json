@@ -1,6 +1,6 @@
 {
   "name": "map-documentary-maker",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Map-animated documentary explainers made on your own computer for $0: cited research with an independent fact-check, script, Kokoro AI narration, Whisper word timing, real Wikimedia Commons photos, Python + ffmpeg animation, thumbnail and upload pack.",
   "author": {
     "name": "Think with MR",

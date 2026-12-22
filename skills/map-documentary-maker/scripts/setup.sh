@@ -19,7 +19,8 @@ fi
 
 if [[ ! -x "$VENV/bin/python" ]]; then uv venv --python 3.12 "$VENV"; fi
 PKGS="numpy opencv-python-headless pillow geopandas shapely rasterio soundfile requests"
-[[ $VOICE == 1 ]] && PKGS="$PKGS kokoro faster-whisper"
+# Pinned: torch 2.16 dropped torch.jit.script, which Kokoro needs (2.9.1 is tested)
+[[ $VOICE == 1 ]] && PKGS="$PKGS kokoro torch<2.10 faster-whisper"
 uv pip install --python "$VENV/bin/python" $PKGS
 # Kokoro's English phonemizer needs this spaCy model; it can't download it by itself inside a uv env
 [[ $VOICE == 1 ]] && uv pip install --python "$VENV/bin/python" \
